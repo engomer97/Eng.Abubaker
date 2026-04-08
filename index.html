@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Portfolio 3D - Abubaker Alsiddig | Mechanical Engineer & Facility Management Expert">
+  <title>Abubaker Alsiddig | 3D Portfolio</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, rgba(15, 30, 45, 1) 0%, rgba(8, 20, 32, 1) 100%);
+      color: #eef4ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      perspective: 1200px;
+    }
+
+    body.lang-en {
+      direction: ltr;
+      text-align: left;
+    }
+    body.lang-ar {
+      direction: rtl;
+      text-align: right;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .card-3d {
+      background: rgba(20, 35, 55, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      border: 1px solid rgba(72, 120, 184, 0.3);
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .card-3d:hover {
+      transform: translateY(-6px) rotateX(2deg) scale(1.01);
+      box-shadow: 0 35px 50px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(135deg, #fff, #8ab3d0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: linear-gradient(90deg, #3e8ed0, #a3c6ff);
+      border-radius: 4px;
+    }
+    body.lang-ar h2:after {
+      left: auto;
+      right: 0;
+    }
+
+    .section {
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(72, 120, 184, 0.2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(105deg, #1e5a88, #123f60);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #4c9ad9;
+      color: #cae3ff;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: rgba(76, 154, 217, 0.2);
+      border-color: #7bb8e6;
+      transform: scale(1.02);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 15px 25px -8px black;
+    }
+
+    .navbar {
+      background: rgba(10, 25, 40, 0.85);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(80, 140, 200, 0.3);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 16px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.7rem;
+      background: linear-gradient(125deg, #FFF, #7bb3e0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #d1e5ff;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: white;
+      text-shadow: 0 0 5px #3e8ed0;
+    }
+    .lang-toggle {
+      background: rgba(62, 142, 208, 0.3);
+      border: 1px solid #5f9ee0;
+      padding: 6px 14px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      color: white;
+    }
+    .lang-toggle:hover {
+      background: #2c5f8a;
+    }
+
+    .hero {
+      padding: 70px 0 50px;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-badge {
+      background: rgba(62, 142, 208, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+      border: 1px solid rgba(100, 170, 240, 0.5);
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-highlight {
+      background: linear-gradient(125deg, #ffb347, #ff8c42);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-desc {
+      font-size: 1.1rem;
+      color: #cbdff5;
+      margin-bottom: 32px;
+    }
+
+    .hero-avatar {
+      flex: 0.7;
+      text-align: center;
+    }
+    .avatar-3d-card {
+      background: rgba(25, 45, 65, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 50%;
+      width: 270px;
+      height: 270px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(80, 160, 240, 0.7);
+      box-shadow: 0 30px 40px -15px rgba(0,0,0,0.5), 0 0 0 6px rgba(30, 90, 130, 0.3);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      position: relative;
+    }
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .avatar-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #bbd4ff;
+    }
+    .avatar-placeholder i {
+      font-size: 85px;
+      opacity: 0.9;
+    }
+
+    .exp-card, .project-card, .skill-card, .contact-form-3d {
+      background: rgba(18, 34, 52, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 24px;
+      border: 1px solid rgba(72, 130, 200, 0.4);
+      transition: all 0.25s;
+    }
+    .exp-card:hover, .project-card:hover {
+      transform: translateY(-5px) scale(1.01);
+      border-color: #5f9ee0;
+      box-shadow: 0 20px 35px -10px black;
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .exp-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #e3f0ff;
+    }
+    .exp-company {
+      color: #7bb3e0;
+      font-weight: 500;
+    }
+    .exp-date {
+      font-size: 0.85rem;
+      color: #9bb5d4;
+    }
+    .exp-list {
+      padding-left: 20px;
+      margin-top: 12px;
+    }
+    body.lang-ar .exp-list {
+      padding-right: 20px;
+      padding-left: 0;
+    }
+    .exp-list li {
+      margin-bottom: 8px;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .skill-cat {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      border-left: 4px solid #5f9ee0;
+      padding-left: 12px;
+    }
+    body.lang-ar .skill-cat {
+      border-right: 4px solid #5f9ee0;
+      border-left: none;
+      padding-right: 12px;
+      padding-left: 0;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .skill-tag {
+      background: rgba(60, 110, 155, 0.5);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 28px;
+    }
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    body.lang-ar .contact-detail {
+      flex-direction: row-reverse;
+    }
+    .contact-detail i {
+      width: 44px;
+      height: 44px;
+      background: rgba(60, 110, 160, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      font-size: 1.3rem;
+    }
+    .contact-form-3d input, .contact-form-3d textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid #2c628b;
+      border-radius: 28px;
+      color: white;
+      font-family: inherit;
+    }
+    .contact-form-3d input:focus, .contact-form-3d textarea:focus {
+      outline: none;
+      border-color: #6dafe6;
+      box-shadow: 0 0 8px #3e8ed0;
+    }
+    footer {
+      background: #07131fcc;
+      text-align: center;
+      padding: 30px;
+      margin-top: 20px;
+      border-top: 1px solid #2c5f8a;
+    }
+    @media (max-width: 800px) {
+      .hero-grid { flex-direction: column-reverse; text-align: center; }
+      h2:after { left: 50%; transform: translateX(-50%); }
+      body.lang-ar h2:after { right: 50%; transform: translateX(50%); left: auto; }
+      h2 { display: block; text-align: center; }
+      .nav-container { flex-direction: column; gap: 12px; }
+      .nav-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body class="lang-ar">
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">Abubaker<span style="color:#7bb3e0;"> 3D</span></div>
+    <div class="nav-links">
+      <a href="#home" data-key="navHome">الرئيسية</a>
+      <a href="#about" data-key="navAbout">نبذة</a>
+      <a href="#experience" data-key="navExp">الخبرات</a>
+      <a href="#skills" data-key="navSkills">المهارات</a>
+      <a href="#projects" data-key="navProjects">المشاريع</a>
+      <a href="#education" data-key="navEdu">التعليم</a>
+      <a href="#contact" data-key="navContact">اتصل</a>
+      <div class="lang-toggle" id="langToggleBtn">🇬🇧 English</div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-cube"></i> <span data-key="heroBadge">3D Portfolio | Mechanical Engineer & FM</span></div>
+        <h1>Abubaker Alsiddig <span class="hero-highlight">Mohammed Al-Tayeb</span></h1>
+        <p class="hero-desc" data-key="heroDesc">Expert in MEP systems (HVAC, Firefighting), Facility Management, multi-site operations, and operational excellence. Driving efficiency through preventive maintenance, vendor management, and HSE standards (NEBOSH certified).</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn" data-key="heroBtnConnect"><i class="fas fa-paper-plane"></i> تواصل الآن</a>
+          <a href="#projects" class="btn btn-outline" data-key="heroBtnProjects"><i class="fas fa-cube"></i> مشاريعي</a>
+        </div>
+      </div>
+      <div class="hero-avatar">
+        <div class="avatar-3d-card" id="avatarContainer">
+          <img id="profileImage" class="avatar-img" src="" alt="Profile" style="display: none;">
+          <div id="avatarPlaceholder" class="avatar-placeholder">
+            <i class="fas fa-user-astronaut"></i>
+            <span data-key="avatarLabel">الصورة الشخصية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2 data-key="aboutTitle">نبذة عني</h2>
+      <div class="card-3d" style="padding: 28px; max-width: 900px;">
+        <p data-key="aboutText1">مهندس ميكانيكي ذو خبرة عميقة في <strong>أنظمة MEP، HVAC، مكافحة الحرائق، وإدارة المرافق</strong>. قيادة مشاريع كبرى في المملكة العربية السعودية مع تركيز على التميز التشغيلي، الالتزام بالميزانية، ومعايير الصحة والسلامة.</p>
+        <p style="margin-top: 18px;" data-key="aboutText2">أجمع بين الخبرة الفنية والإدارية لتحقيق كفاءة استباقية في الصيانة الوقائية وإدارة دورة حياة البائعين. أؤمن بالتطوير المستمر ومواكبة أفضل الممارسات الصناعية.</p>
+        <div style="margin-top: 20px;"><strong><i class="fas fa-heart" style="color: #ffaa66;"></i> <span data-key="interests">الاهتمامات:</span></strong> <span data-key="interestsList">الرياضة، القراءة، الكتابة التقنية، واستكشاف التقنيات الجديدة.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="section">
+    <div class="container">
+      <h2 data-key="expTitle">الخبرة المهنية</h2>
+      <div style="display: grid; gap: 28px;">
+        <div class="exp-card">
+          <div class="exp-header"><div><span class="exp-title" data-key="job1Title">Assistant Facility Manager</span><br><span class="exp-company">Maximus Gulf Co.</span></div><div class="exp-date" data-key="job1Date">يوليو 2024 – الآن</div></div>
+          <ul class="exp-list"><li data-key="job1li1">قيادة خدمات الصيانة لمواقع متعددة (Tamkeen Social Clinics) بنسبة تشغيل 99%.</li><li data-key="job1li2">إدارة جداول الصيانة الوقائية والإصلاحات الطارئة، وتقليل زمن الاستجابة 18%.</li><li data-key="job1li3">تنسيق دورة حياة البائعين والمقاولين مع معايير NEBOSH.</li></ul>
+        </div>
+        <div class="exp-card"><div class="exp-header"><div><span class="exp-title" data-key="job2Title">Maintenance Engineer</span><br><span class="exp-company">Al-Dour Engineering MEP Est.</span></div><div class="exp-date" data-key="job2Date">يوليو 2021 – يوليو 2024</div></div>
+          <ul class="exp-list"><li data-key="job2li1">إدارة عمليات الصيانة للمواقع الكبرى: Mazaya, Riyadh Najd School, Terraces Mall.</li><li data-key="job2li2">التحكم في ميزانية الصيانة والجداول الزمنية، وتحقيق توفير 12%.</li><li data-key="job2li3">تطوير خطط الصيانة الوقائية وإطالة عمر المعدات.</li></ul>
+        </div>
+        <div class="exp-card"><div class="exp-header"><div><span class="exp-title" data-key="job3Title">Project Manager (Mechanical)</span><br><span class="exp-company">IBS-KSA</span></div><div class="exp-date" data-key="job3Date">مارس 2020 – يونيو 2021</div></div>
+          <ul class="exp-list"><li data-key="job3li1">مدير تركيب HVAC لمستشفى ينبع العام، قيادة 25+ فنيًا.</li><li data-key="job3li2">قيادة مشاريع تركيب MEP (نظام إخماد NOVEC 1230).</li><li data-key="job3li3">إجراء حسابات هيدروليكية معقدة لمضخات HVAC ومكافحة الحرائق.</li></ul>
+        </div>
+        <div class="exp-card"><div class="exp-header"><div><span class="exp-title" data-key="job4Title">Mechanical Site Engineer</span><br><span class="exp-company">MADAF construction & trading Co.</span></div><div class="exp-date" data-key="job4Date">أكتوبر 2015 – نوفمبر 2019</div></div>
+          <ul class="exp-list"><li data-key="job4li1">الإشراف الفني على الأعمال الميكانيكية لمشاريع TVTC (الرياض، الزلفي، ينبع).</li><li data-key="job4li2">التنسيق بين أنظمة HVAC، السباكة، إمدادات المياه، ومكافحة الحرائق.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 data-key="skillsTitle">المهارات الأساسية</h2>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-cat" data-key="techSkillsTitle"><i class="fas fa-microchip"></i> المهارات الفنية</div><div class="skill-tags"><span class="skill-tag">MEP/HVAC</span><span class="skill-tag">مكافحة الحرائق</span><span class="skill-tag">صيانة وقائية</span><span class="skill-tag">حسابات هيدروليكية</span><span class="skill-tag">إدارة البائعين</span><span class="skill-tag">NEBOSH/HSE</span></div></div>
+        <div class="skill-card"><div class="skill-cat" data-key="mgmtSkillsTitle"><i class="fas fa-users"></i> المهارات الإدارية</div><div class="skill-tags"><span class="skill-tag">قيادة الفرق</span><span class="skill-tag">حل المشكلات</span><span class="skill-tag">التنسيق</span><span class="skill-tag">التواصل</span><span class="skill-tag">إدارة الوقت</span><span class="skill-tag">التفكير التحليلي</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 data-key="projectsTitle">المشاريع البارزة</h2>
+      <div class="projects-grid">
+        <div class="project-card"><i class="fas fa-hospital" style="font-size: 2rem; color:#6dafe6;"></i><h3 style="margin: 12px 0;" data-key="proj1Title">مستشفى ينبع العام - HVAC</h3><p data-key="proj1Desc">تركيب شامل لنظام التكييف لمستشفى 200 سرير بكفاءة طاقة عالية.</p></div>
+        <div class="project-card"><i class="fas fa-fire-extinguisher" style="font-size: 2rem; color:#6dafe6;"></i><h3 style="margin: 12px 0;" data-key="proj2Title">نظام إخماد NOVEC 1230</h3><p data-key="proj2Desc">إدارة تركيب نظام إطفاء نظيف للمراكز الحيوية مع حسابات NFPA.</p></div>
+        <div class="project-card"><i class="fas fa-building" style="font-size: 2rem; color:#6dafe6;"></i><h3 style="margin: 12px 0;" data-key="proj3Title">Tamkeen Clinics FM</h3><p data-key="proj3Desc">تحسين الصيانة لـ5 مرافق طبية وتقليل وقت التوقف 22%.</p></div>
+        <div class="project-card"><i class="fas fa-school" style="font-size: 2rem; color:#6dafe6;"></i><h3 style="margin: 12px 0;" data-key="proj4Title">كليات TVTC</h3><p data-key="proj4Desc">الإشراف على أنظمة ميكانيكية لثلاثة مجمعات تعليمية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="container">
+      <h2 data-key="eduTitle">التعليم والشهادات</h2>
+      <div class="card-3d" style="padding: 28px;">
+        <p><strong><i class="fas fa-graduation-cap"></i> <span data-key="degree">بكالوريوس الهندسة الميكانيكية (قوى)</span></strong> – <span data-key="uni">جامعة السودان للعلوم والتكنولوجيا (2014)</span></p>
+        <hr style="margin: 20px 0; border-color:#2c5f8a;">
+        <p><strong data-key="certificatesTitle">الشهادات الاحترافية:</strong></p>
+        <ul style="margin-left: 20px;"><li data-key="cert1">NEBOSH Health and Safety at Work Award (2025)</li><li data-key="cert2">Fire Warden Certificate (FIR8925959)</li><li data-key="cert3">Certified Facility Manager (CFM) Course – TVTC Certified (113825818)</li></ul>
+        <p style="margin-top: 18px;"><strong data-key="coursesTitle">دورات تدريبية:</strong> <span data-key="coursesList">Advance Sales Skills, Fundamental Sales Skills – Dal Motors Centre</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 data-key="contactTitle">تواصل معي</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <div class="contact-detail"><i class="fas fa-envelope"></i><div><strong data-key="emailLabel">البريد الإلكتروني</strong><br><a href="mailto:abubaker.alsideeg@gmail.com" style="color:#8bb9e6;">abubaker.alsideeg@gmail.com</a></div></div>
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i><div><strong data-key="phoneLabel">الهاتف / واتساب</strong><br>(+966) 593311314</div></div>
+          <div class="contact-detail"><i class="fas fa-map-marker-alt"></i><div><strong data-key="locationLabel">الموقع</strong><br><span data-key="locationValue">الرياض، المملكة العربية السعودية</span></div></div>
+        </div>
+        <div class="contact-form-3d" style="flex:1; padding: 24px; border-radius: 32px;">
+          <form id="demoContactForm">
+            <div class="form-group" style="margin-bottom: 18px;"><input type="text" id="formName" placeholder="الاسم الكامل" data-key-placeholder="formNamePlace" required></div>
+            <div class="form-group" style="margin-bottom: 18px;"><input type="email" id="formEmail" placeholder="البريد الإلكتروني" data-key-placeholder="formEmailPlace" required></div>
+            <div class="form-group" style="margin-bottom: 18px;"><textarea rows="4" id="formMsg" placeholder="رسالتك..."></textarea></div>
+            <button type="submit" class="btn" style="width:100%; justify-content:center;" data-key="sendBtn"><i class="fas fa-paper-plane"></i> إرسال الرسالة</button>
+          </form>
+          <p style="font-size: 0.75rem; margin-top: 14px;" data-key="formNote">*نموذج تجريبي - سيتم الرد عبر البريد الإلكتروني</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-key="footerText1">© 2025 Abubaker Alsiddig Mohammed Al-Tayeb — مهندس ميكانيكي وخبير إدارة مرافق | تصميم 3D احترافي</p>
+  <p style="margin-top: 8px;"><i class="fas fa-code"></i> <span data-key="footerText2">موقع للعرض فقط - يتم تعديل الصورة من داخل الكود</span></p>
+</footer>
+
+<script>
+  // ============================================================
+  // 🔧 أضف رابط صورتك هنا (عدل القيمة بين علامتي التنصيص)
+  // ============================================================
+  const profileImageUrl = "WhatsApp Image 2026-04-08 at 3.13.57 AM.jpeg";  // ضع رابط صورتك هنا، مثال: "https://example.com/photo.jpg"
+  // ============================================================
+
+  // باقي الكود لا تحتاج لتعديله
+  const translations = {
+    ar: {
+      navHome: "الرئيسية", navAbout: "نبذة", navExp: "الخبرات", navSkills: "المهارات", navProjects: "المشاريع", navEdu: "التعليم", navContact: "اتصل",
+      heroBadge: "3D بورتفوليو | مهندس ميكانيكي وخبير مرافق",
+      heroDesc: "خبير في أنظمة MEP (HVAC، مكافحة الحرائق)، إدارة المرافق، العمليات متعددة المواقع، والتميز التشغيلي. قيادة الكفاءة من خلال الصيانة الوقائية، إدارة البائعين، ومعايير الصحة والسلامة (NEBOSH).",
+      heroBtnConnect: "تواصل الآن", heroBtnProjects: "مشاريعي",
+      aboutTitle: "نبذة عني", aboutText1: "مهندس ميكانيكي ذو خبرة عميقة في أنظمة MEP، HVAC، مكافحة الحرائق، وإدارة المرافق. قيادة مشاريع كبرى في المملكة العربية السعودية مع تركيز على التميز التشغيلي، الالتزام بالميزانية، ومعايير الصحة والسلامة.", aboutText2: "أجمع بين الخبرة الفنية والإدارية لتحقيق كفاءة استباقية في الصيانة الوقائية وإدارة دورة حياة البائعين. أؤمن بالتطوير المستمر ومواكبة أفضل الممارسات الصناعية.",
+      interests: "الاهتمامات:", interestsList: "الرياضة، القراءة، الكتابة التقنية، واستكشاف التقنيات الجديدة.",
+      expTitle: "الخبرة المهنية", job1Title: "مساعد مدير مرافق", job1Date: "يوليو 2024 – الآن", job1li1: "قيادة خدمات الصيانة لمواقع متعددة (Tamkeen Social Clinics) بنسبة تشغيل 99%.",
+      job1li2: "إدارة جداول الصيانة الوقائية والإصلاحات الطارئة، وتقليل زمن الاستجابة 18%.", job1li3: "تنسيق دورة حياة البائعين والمقاولين مع معايير NEBOSH.",
+      job2Title: "مهندس صيانة", job2Date: "يوليو 2021 – يوليو 2024", job2li1: "إدارة عمليات الصيانة للمواقع الكبرى: Mazaya, Riyadh Najd School, Terraces Mall.",
+      job2li2: "التحكم في ميزانية الصيانة والجداول الزمنية، وتحقيق توفير 12%.", job2li3: "تطوير خطط الصيانة الوقائية وإطالة عمر المعدات.",
+      job3Title: "مدير مشاريع (ميكانيكي)", job3Date: "مارس 2020 – يونيو 2021", job3li1: "مدير تركيب HVAC لمستشفى ينبع العام، قيادة 25+ فنيًا.",
+      job3li2: "قيادة مشاريع تركيب MEP (نظام إخماد NOVEC 1230).", job3li3: "إجراء حسابات هيدروليكية معقدة لمضخات HVAC ومكافحة الحرائق.",
+      job4Title: "مهندس موقع ميكانيكي", job4Date: "أكتوبر 2015 – نوفمبر 2019", job4li1: "الإشراف الفني على الأعمال الميكانيكية لمشاريع TVTC (الرياض، الزلفي، ينبع).",
+      job4li2: "التنسيق بين أنظمة HVAC، السباكة، إمدادات المياه، ومكافحة الحرائق.",
+      skillsTitle: "المهارات الأساسية", techSkillsTitle: "المهارات الفنية", mgmtSkillsTitle: "المهارات الإدارية",
+      projectsTitle: "المشاريع البارزة", proj1Title: "مستشفى ينبع العام - HVAC", proj1Desc: "تركيب شامل لنظام التكييف لمستشفى 200 سرير بكفاءة طاقة عالية.",
+      proj2Title: "نظام إخماد NOVEC 1230", proj2Desc: "إدارة تركيب نظام إطفاء نظيف للمراكز الحيوية مع حسابات NFPA.",
+      proj3Title: "Tamkeen Clinics FM", proj3Desc: "تحسين الصيانة لـ5 مرافق طبية وتقليل وقت التوقف 22%.",
+      proj4Title: "كليات TVTC", proj4Desc: "الإشراف على أنظمة ميكانيكية لثلاثة مجمعات تعليمية.",
+      eduTitle: "التعليم والشهادات", degree: "بكالوريوس الهندسة الميكانيكية (قوى)", uni: "جامعة السودان للعلوم والتكنولوجيا (2014)",
+      certificatesTitle: "الشهادات الاحترافية:", cert1: "NEBOSH Health and Safety at Work Award (2025)", cert2: "Fire Warden Certificate (FIR8925959)", cert3: "Certified Facility Manager (CFM) Course – TVTC Certified (113825818)",
+      coursesTitle: "دورات تدريبية:", coursesList: "Advance Sales Skills, Fundamental Sales Skills – Dal Motors Centre",
+      contactTitle: "تواصل معي", emailLabel: "البريد الإلكتروني", phoneLabel: "الهاتف / واتساب", locationLabel: "الموقع", locationValue: "الرياض، المملكة العربية السعودية",
+      formNamePlace: "الاسم الكامل", formEmailPlace: "البريد الإلكتروني", sendBtn: "إرسال الرسالة", formNote: "*نموذج تجريبي - سيتم الرد عبر البريد الإلكتروني",
+      footerText1: "© 2025 Abubaker Alsiddig Mohammed Al-Tayeb — مهندس ميكانيكي وخبير إدارة مرافق | تصميم 3D احترافي", footerText2: "موقع للعرض فقط - يتم تعديل الصورة من داخل الكود",
+      avatarLabel: "الصورة الشخصية"
+    },
+    en: {
+      navHome: "Home", navAbout: "About", navExp: "Experience", navSkills: "Skills", navProjects: "Projects", navEdu: "Education", navContact: "Contact",
+      heroBadge: "3D Portfolio | Mechanical Engineer & FM Expert",
+      heroDesc: "Expert in MEP systems (HVAC, Firefighting), Facility Management, multi-site operations, and operational excellence. Driving efficiency through preventive maintenance, vendor management, and HSE standards (NEBOSH certified).",
+      heroBtnConnect: "Connect Now", heroBtnProjects: "My Projects",
+      aboutTitle: "About Me", aboutText1: "Mechanical engineer with deep expertise in MEP systems, HVAC, fire protection, and facility management. Leading major projects in Saudi Arabia focusing on operational excellence, budget adherence, and HSE standards.", aboutText2: "I combine technical and managerial experience to achieve proactive efficiency in preventive maintenance and vendor lifecycle management. Committed to continuous improvement and industry best practices.",
+      interests: "Interests:", interestsList: "Sports, reading, technical writing, and exploring emerging technologies.",
+      expTitle: "Professional Experience", job1Title: "Assistant Facility Manager", job1Date: "July 2024 – Present", job1li1: "Lead maintenance services for multiple sites (Tamkeen Social Clinics) with 99% uptime.",
+      job1li2: "Manage preventive maintenance schedules & emergency repairs, reducing response time by 18%.", job1li3: "Coordinate vendor lifecycle and contractors with NEBOSH compliance.",
+      job2Title: "Maintenance Engineer", job2Date: "July 2021 – July 2024", job2li1: "Managed MEP maintenance for major facilities: Mazaya, Riyadh Najd School, Terraces Mall.",
+      job2li2: "Controlled maintenance budgets and timelines, achieving 12% cost savings.", job2li3: "Developed preventive maintenance plans extending equipment life.",
+      job3Title: "Project Manager (Mechanical)", job3Date: "Mar 2020 – June 2021", job3li1: "HVAC Installation Manager for Yanbu General Hospital, leading 25+ technicians.",
+      job3li2: "Led MEP installation projects including NOVEC 1230 fire suppression system.", job3li3: "Performed complex hydraulic calculations for HVAC pumps and firefighting networks.",
+      job4Title: "Mechanical Site Engineer", job4Date: "Oct 2015 – Nov 2019", job4li1: "Technical supervision of mechanical works for TVTC projects (Riyadh, Zulfi, Yanbu).",
+      job4li2: "Coordinated HVAC, plumbing, water supply, drainage, and firefighting systems.",
+      skillsTitle: "Core Competencies", techSkillsTitle: "Technical Skills", mgmtSkillsTitle: "Managerial Skills",
+      projectsTitle: "Key Projects", proj1Title: "Yanbu General Hospital - HVAC", proj1Desc: "Complete HVAC installation for a 200-bed hospital with high energy efficiency.",
+      proj2Title: "NOVEC 1230 Fire Suppression", proj2Desc: "Managed clean agent fire suppression system installation with NFPA compliance.",
+      proj3Title: "Tamkeen Clinics FM", proj3Desc: "Optimized maintenance for 5 medical facilities, reducing downtime by 22%.",
+      proj4Title: "TVTC Colleges", proj4Desc: "Supervised mechanical systems for three educational complexes.",
+      eduTitle: "Education & Certifications", degree: "Bachelor of Mechanical Engineering (Power)", uni: "Sudan University of Science and Technology (2014)",
+      certificatesTitle: "Professional Certifications:", cert1: "NEBOSH Health and Safety at Work Award (2025)", cert2: "Fire Warden Certificate (FIR8925959)", cert3: "Certified Facility Manager (CFM) Course – TVTC Certified (113825818)",
+      coursesTitle: "Training Courses:", coursesList: "Advance Sales Skills, Fundamental Sales Skills – Dal Motors Centre",
+      contactTitle: "Contact Me", emailLabel: "Email", phoneLabel: "Phone / WhatsApp", locationLabel: "Location", locationValue: "Riyadh, Saudi Arabia",
+      formNamePlace: "Full Name", formEmailPlace: "Email Address", sendBtn: "Send Message", formNote: "*Demo form - I will reply via email",
+      footerText1: "© 2025 Abubaker Alsiddig Mohammed Al-Tayeb — Mechanical Engineer & FM Expert | 3D Professional Design", footerText2: "Static website - image editable only via code",
+      avatarLabel: "Profile Picture"
+    }
+  };
+
+  let currentLang = 'ar';
+
+  function updateLanguage(lang) {
+    const elements = document.querySelectorAll('[data-key]');
+    elements.forEach(el => {
+      const key = el.getAttribute('data-key');
+      if (translations[lang][key]) {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          if (el.hasAttribute('data-key-placeholder')) {
+            el.placeholder = translations[lang][key];
+          } else {
+            el.value = translations[lang][key];
+          }
+        } else {
+          el.innerText = translations[lang][key];
+        }
+      }
+    });
+    const nameInput = document.getElementById('formName');
+    const emailInput = document.getElementById('formEmail');
+    if (nameInput) nameInput.placeholder = translations[lang].formNamePlace;
+    if (emailInput) emailInput.placeholder = translations[lang].formEmailPlace;
+    const msgArea = document.getElementById('formMsg');
+    if (msgArea && !msgArea.getAttribute('data-key')) msgArea.placeholder = lang === 'ar' ? 'رسالتك...' : 'Your message...';
+    document.body.classList.remove('lang-ar', 'lang-en');
+    document.body.classList.add(`lang-${lang}`);
+    document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('langToggleBtn').innerHTML = lang === 'ar' ? '🇬🇧 English' : '🇸🇦 العربية';
+    currentLang = lang;
+  }
+
+  document.getElementById('langToggleBtn').addEventListener('click', () => {
+    updateLanguage(currentLang === 'ar' ? 'en' : 'ar');
+  });
+
+  // ============================================================
+  // تعيين الصورة من الكود فقط (بدون زر رفع)
+  const profileImg = document.getElementById('profileImage');
+  const placeholderDiv = document.getElementById('avatarPlaceholder');
+  
+  if (profileImageUrl && profileImageUrl.trim() !== "") {
+    profileImg.src = profileImageUrl;
+    profileImg.style.display = 'block';
+    placeholderDiv.style.display = 'none';
+  } else {
+    profileImg.style.display = 'none';
+    placeholderDiv.style.display = 'flex';
+  }
+
+  const contactForm = document.getElementById('demoContactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('formName').value.trim();
+      const email = document.getElementById('formEmail').value.trim();
+      const msg = document.getElementById('formMsg').value.trim();
+      if (!name || !email || !msg) {
+        alert(currentLang === 'ar' ? 'يرجى ملء جميع الحقول' : 'Please fill all fields');
+        return;
+      }
+      alert(currentLang === 'ar' ? `شكراً ${name}! تم استلام رسالتك. سوف أتواصل معك قريباً على ${email}.` : `Thank you ${name}! Your message has been received. I'll get back to you at ${email}.`);
+      contactForm.reset();
+    });
+  }
+
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId && targetId !== '#') {
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  updateLanguage('ar');
+</script>
+</body>
+</html>
